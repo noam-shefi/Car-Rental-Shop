@@ -44,5 +44,66 @@ namespace BusinessModelCarRental
         public string MyRentalStatus { get; set; }
         public bool MyCancellationRequested { get; set; }
         public string MyCarName { get; set; }
+        public string MyPaymentStatus { get; set; }
+        public string MyLastTransactionID { get; set; }
+        public DateTime? MyLastPaymentDate { get; set; }
+    }
+
+    public class Payment
+    {
+        public int MyPaymentID { get; set; }
+        public string MyTransactionID { get; set; }
+        public int MyOrderID { get; set; }
+        public string MyUsername { get; set; }
+        public decimal MyAmount { get; set; }
+        public string MyPaymentMethod { get; set; }
+        public string MyPaymentStatus { get; set; }
+        public DateTime MyTransactionDate { get; set; }
+        public string MyTransactionReference { get; set; }
+        public string MyStatusNote { get; set; }
+        public DateTime? MyRefundedDate { get; set; }
+        public string MyRefundedBy { get; set; }
+
+        // Display metadata joined from User / Order / Car
+        public string MyCustomerFullName { get; set; }
+        public string MyCustomerEmail { get; set; }
+        public string MyCarName { get; set; }
+        public DateTime? MyRentalStartDate { get; set; }
+        public DateTime? MyRentalEndDate { get; set; }
+        public string MyRentalStatus { get; set; }
+    }
+
+    public class CheckoutContext
+    {
+        public Order MyOrder { get; set; }
+        public Car MyCar { get; set; }
+        public User MyCustomer { get; set; }
+        public int MyRentalDays { get; set; }
+        public decimal MyExpectedAmount { get; set; }
+        public bool MyIsPaid { get; set; }
+        public bool MyCanPay { get; set; }
+        public string MyBlockedReason { get; set; }
+        public Payment MyLatestPayment { get; set; }
+        public Payment[] MyPaymentHistory { get; set; }
+    }
+
+    public class PaymentRequest
+    {
+        public int MyOrderID { get; set; }
+        public string MyUsername { get; set; }
+        public string MyPaymentMethod { get; set; }
+        public string MyCardHolderName { get; set; }
+        public string MyCardNumber { get; set; }
+        public int? MyExpiryMonth { get; set; }
+        public int? MyExpiryYear { get; set; }
+        public string MySecurityCode { get; set; }
+        public string MyPaymentOutcome { get; set; }
+    }
+
+    public class PaymentResult
+    {
+        public bool MySuccess { get; set; }
+        public string MyMessage { get; set; }
+        public Payment MyPayment { get; set; }
     }
 }

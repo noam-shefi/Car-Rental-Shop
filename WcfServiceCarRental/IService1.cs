@@ -244,6 +244,22 @@ namespace WcfServiceCarRental
         bool SetUserAdmin(string targetUsername, bool admin, string administratorUsername);
         [OperationContract]
         bool DeleteManagedUser(string targetUsername, string administratorUsername);
+
+        // Payments
+        [OperationContract]
+        CheckoutContext GetCheckoutContext(int orderID, string requestingUsername, bool allowAdmin);
+        [OperationContract]
+        PaymentResult ProcessPayment(PaymentRequest request);
+        [OperationContract]
+        List<Payment> GetPaymentsForUser(string username);
+        [OperationContract]
+        List<Payment> GetPaymentsForOrder(int orderID, string requestingUsername);
+        [OperationContract]
+        Payment GetPaymentByTransactionId(string transactionID, string requestingUsername);
+        [OperationContract]
+        List<Payment> GetAllPayments(string searchTerm, string statusFilter, DateTime? fromDate, DateTime? toDate, string adminUsername);
+        [OperationContract]
+        PaymentResult RefundPayment(string transactionID, string adminUsername, string reason);
     }
 
 

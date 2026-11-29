@@ -34,6 +34,13 @@ public interface ICarRentalServiceContract
     [OperationContract] User GetCustomerProfile(string username);
     [OperationContract] bool SetUserAdmin(string targetUsername, bool admin, string administratorUsername);
     [OperationContract] bool DeleteManagedUser(string targetUsername, string administratorUsername);
+    [OperationContract] CheckoutContext GetCheckoutContext(int orderID, string requestingUsername, bool allowAdmin);
+    [OperationContract] PaymentResult ProcessPayment(PaymentRequest request);
+    [OperationContract] List<BusinessModelCarRental.Payment> GetPaymentsForUser(string username);
+    [OperationContract] List<BusinessModelCarRental.Payment> GetPaymentsForOrder(int orderID, string requestingUsername);
+    [OperationContract] BusinessModelCarRental.Payment GetPaymentByTransactionId(string transactionID, string requestingUsername);
+    [OperationContract] List<BusinessModelCarRental.Payment> GetAllPayments(string searchTerm, string statusFilter, DateTime? fromDate, DateTime? toDate, string adminUsername);
+    [OperationContract] PaymentResult RefundPayment(string transactionID, string adminUsername, string reason);
 }
 
 public sealed class CarRentalServiceClient : IDisposable
@@ -78,6 +85,13 @@ public sealed class CarRentalServiceClient : IDisposable
     public User GetCustomerProfile(string username) { return service.GetCustomerProfile(username); }
     public bool SetUserAdmin(string username, bool admin, string administratorUsername) { return service.SetUserAdmin(username, admin, administratorUsername); }
     public bool DeleteManagedUser(string username, string administratorUsername) { return service.DeleteManagedUser(username, administratorUsername); }
+    public CheckoutContext GetCheckoutContext(int orderID, string requestingUsername, bool allowAdmin) { return service.GetCheckoutContext(orderID, requestingUsername, allowAdmin); }
+    public PaymentResult ProcessPayment(PaymentRequest request) { return service.ProcessPayment(request); }
+    public List<BusinessModelCarRental.Payment> GetPaymentsForUser(string username) { return service.GetPaymentsForUser(username); }
+    public List<BusinessModelCarRental.Payment> GetPaymentsForOrder(int orderID, string requestingUsername) { return service.GetPaymentsForOrder(orderID, requestingUsername); }
+    public BusinessModelCarRental.Payment GetPaymentByTransactionId(string transactionID, string requestingUsername) { return service.GetPaymentByTransactionId(transactionID, requestingUsername); }
+    public List<BusinessModelCarRental.Payment> GetAllPayments(string searchTerm, string statusFilter, DateTime? fromDate, DateTime? toDate, string adminUsername) { return service.GetAllPayments(searchTerm, statusFilter, fromDate, toDate, adminUsername); }
+    public PaymentResult RefundPayment(string transactionID, string adminUsername, string reason) { return service.RefundPayment(transactionID, adminUsername, reason); }
 
     public void Dispose()
     {

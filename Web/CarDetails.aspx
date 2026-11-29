@@ -37,9 +37,9 @@
                         </div>
                         <asp:Button ID="btnCheckAvailability" runat="server" Text="בדיקת זמינות" CssClass="btn btn-primary mt-3" OnClick="btnCheckAvailability_Click" />
                         <asp:Panel ID="pnlConfirmation" runat="server" ClientIDMode="Static" Visible="false" CssClass="mt-3">
-                            <p>סה״כ לתקופה: ₪<asp:Literal ID="litTotal" runat="server" />. הבקשה תישלח לאישור ותופיע כבקשה ממתינה.</p>
-                            <asp:CheckBox ID="chkEmailReceipt" runat="server" Text="שליחת קבלה בדוא״ל (השירות אינו מוגדר כרגע)" />
-                            <asp:Button ID="btnConfirmRental" runat="server" Text="אישור ושליחת בקשה" CssClass="btn btn-success d-block mt-2" OnClick="btnConfirmRental_Click" />
+                            <p>סה״כ לתקופה: ₪<asp:Literal ID="litTotal" runat="server" />. לאחר אישור הפרטים תועברו לעמוד התשלום להשלמת ההזמנה.</p>
+                            <asp:CheckBox ID="chkEmailReceipt" runat="server" Text="הצגת אישור הזמנה ותשלום בעמוד האישור" Checked="true" />
+                            <asp:Button ID="btnConfirmRental" runat="server" Text="אישור ומעבר לתשלום" CssClass="btn btn-success d-block mt-2" OnClick="btnConfirmRental_Click" />
                         </asp:Panel>
                     </asp:Panel>
                     <asp:Label ID="lblSuccess" runat="server" CssClass="text-success d-block mt-2" />

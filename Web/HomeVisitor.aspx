@@ -98,7 +98,7 @@
         </div>
 
         <p class="mt-3 big-title text-secondary-light" style="font-size: 1rem;">
-            מחירים יומיים ברורים • בחירת תאריכים גמישה • בקשת השכרה ללא תשלום באתר
+            מחירים יומיים ברורים • בחירת תאריכים גמישה • תשלום מאובטח באתר
         </p>
     </div>
 </section>
@@ -126,9 +126,9 @@
                 </p>
             </div>
             <div class="card-light">
-                <h5 class="big-title gradient-text" style="font-size: 1.25rem;">כיסוי ושירות</h5>
+                <h5 class="big-title gradient-text" style="font-size: 1.25rem;">קופה מאובטחת</h5>
                 <p class="big-title text-secondary-light mt-2" style="font-size: 1rem;">
-                    המידע על הביטוח והשירות מוצג לצורכי שיווק; התשלום מתבצע מחוץ לאתר.
+                    התשלום באתר מתבצע בצורה פשוטה ומאובטחת ישירות מתוך ההזמנה.
                 </p>
             </div>
         </div>

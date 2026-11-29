@@ -42,6 +42,35 @@ public partial class MyOrders : Page
         BusinessModelCarRental.Order order = (BusinessModelCarRental.Order)e.Item.DataItem;
         LinkButton cancel = (LinkButton)e.Item.FindControl("btnCancel");
         cancel.Visible = order.MyRentalStatus == "pending" || order.MyRentalStatus == "approved";
+
+        string paymentStatus = string.IsNullOrWhiteSpace(order.MyPaymentStatus) ? "Pending" : order.MyPaymentStatus;
+        bool isPaid = string.Equals(paymentStatus, "Completed", StringComparison.OrdinalIgnoreCase);
+        bool isRefunded = string.Equals(paymentStatus, "Refunded", StringComparison.OrdinalIgnoreCase);
+        bool isFailed = string.Equals(paymentStatus, "Failed", StringComparison.OrdinalIgnoreCase);
+        bool bookingPayable = order.MyRentalStatus == "pending" || order.MyRentalStatus == "approved";
+
+        HyperLink payNow = (HyperLink)e.Item.FindControl("lnkPayNow");
+        if (payNow != null)
+        {
+            payNow.Visible = bookingPayable && !isPaid && !isRefunded;
+            payNow.NavigateUrl = "RentalCheckout.aspx?orderId=" + order.MyOrderID;
+            payNow.Text = isFailed ? "נסה לשלם שוב" : "שלם עכשיו";
+        }
+
+        HyperLink receipt = (HyperLink)e.Item.FindControl("lnkReceipt");
+        if (receipt != null)
+        {
+            receipt.Visible = isPaid || isRefunded;
+            receipt.NavigateUrl = "PaymentConfirmation.aspx?orderId=" + order.MyOrderID;
+        }
+
+        Literal txInfo = (Literal)e.Item.FindControl("litTxInfo");
+        if (txInfo != null && !string.IsNullOrWhiteSpace(order.MyLastTransactionID))
+        {
+            txInfo.Visible = true;
+            txInfo.Text = "<div class='small text-secondary'>עסקה אחרונה: <code>" + HttpUtility.HtmlEncode(order.MyLastTransactionID) + "</code></div>";
+        }
+
         HyperLink review = (HyperLink)e.Item.FindControl("lnkReview");
         try
         {

@@ -1,4 +1,4 @@
-﻿<%@ master language="C#" autoeventwireup="true" inherits="MasterPageUser, App_Web_ams1e4hc" %>
+﻿<%@ master language="C#" autoeventwireup="true" inherits="MasterPageUser, App_Web_mv45fgss" %>
 
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -327,12 +327,14 @@
                         <a runat="server" href="Cars.aspx" class="nav-item nav-link">רכבים</a>
                         <a runat="server" href="CarMatch.aspx" class="nav-item nav-link">התאמת רכב לטיול</a>
                         <a runat="server" href="MyOrders.aspx" class="nav-item nav-link">ההזמנות שלי</a>
+                        <a runat="server" href="PaymentHistory.aspx" class="nav-item nav-link">היסטוריית תשלומים</a>
                         <a runat="server" href="MyFavorites.aspx" class="nav-item nav-link">מועדפים</a>
                         <a runat="server" href="UpdateProfile.aspx" class="nav-item nav-link">הפרופיל שלי</a>
                         <asp:PlaceHolder ID="phAdminLinks" runat="server" Visible="false">
                             <a runat="server" href="CarEdit.aspx" class="nav-item nav-link">ניהול רכבים</a>
                             <a runat="server" href="ManageFleet.aspx" class="nav-item nav-link">ניהול מלאי</a>
                             <a runat="server" href="ManageOrders.aspx" class="nav-item nav-link">ניהול הזמנות</a>
+                            <a runat="server" href="ManagePayments.aspx" class="nav-item nav-link">ניהול תשלומים</a>
                             <a runat="server" href="ManageBranches.aspx" class="nav-item nav-link">ניהול סניפים</a>
                             <a runat="server" href="ManageUsers.aspx" class="nav-item nav-link">ניהול משתמשים</a>
                         </asp:PlaceHolder>
@@ -355,6 +357,7 @@
                     <h4 class="mb-4">חשבון והשכרה</h4>
                     <a href="Cars.aspx"><i class="fas fa-angle-right me-2"></i> קטלוג רכבים</a>
                     <a href="MyOrders.aspx"><i class="fas fa-angle-right me-2"></i> ההזמנות שלי</a>
+                    <a href="PaymentHistory.aspx"><i class="fas fa-angle-right me-2"></i> היסטוריית תשלומים</a>
                     <a href="MyFavorites.aspx"><i class="fas fa-angle-right me-2"></i> מועדפים</a>
                     <a href="UpdateProfile.aspx"><i class="fas fa-angle-right me-2"></i> עדכון פרופיל</a>
                 </div>
@@ -364,6 +367,7 @@
                     <h4 class="mb-4">מידע</h4>
                     <a href="CarMatch.aspx"><i class="fas fa-angle-right me-2"></i> התאמת רכב לטיול</a>
                     <a href="ManageOrders.aspx"><i class="fas fa-angle-right me-2"></i> ניהול הזמנות (למנהלים)</a>
+                    <a href="ManagePayments.aspx"><i class="fas fa-angle-right me-2"></i> ניהול תשלומים (למנהלים)</a>
                     <a href="ManageBranches.aspx"><i class="fas fa-angle-right me-2"></i> ניהול סניפים (למנהלים)</a>
                 </div>
             </div>

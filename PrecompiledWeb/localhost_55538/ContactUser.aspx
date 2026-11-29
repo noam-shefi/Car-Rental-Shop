@@ -1,4 +1,4 @@
-﻿<%@ page title="Contact Car Rental" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="ContactUser, App_Web_vkkzr0a4" %>
+﻿<%@ page title="Contact Car Rental" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="ContactUser, App_Web_pehja0lo" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
     <div class="contact-container">

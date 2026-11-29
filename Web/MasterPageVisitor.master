@@ -275,12 +275,14 @@
                         <a href="CarMatch.aspx" class="nav-item nav-link">התאמת רכב לטיול</a>
                         <% if (Session["username"] != null || Session["Username"] != null) { %>
                             <a href="MyOrders.aspx" class="nav-item nav-link">ההזמנות שלי</a>
+                            <a href="PaymentHistory.aspx" class="nav-item nav-link">היסטוריית תשלומים</a>
                             <a href="MyFavorites.aspx" class="nav-item nav-link">מועדפים</a>
                             <a href="UpdateProfile.aspx" class="nav-item nav-link">הפרופיל שלי</a>
                             <% if (Session["isAdmin"] != null && Convert.ToBoolean(Session["isAdmin"])) { %>
                                 <a href="Cars.aspx" class="nav-item nav-link">ניהול רכבים</a>
                                 <a href="ManageFleet.aspx" class="nav-item nav-link">ניהול מלאי</a>
                                 <a href="ManageOrders.aspx" class="nav-item nav-link">ניהול הזמנות</a>
+                                <a href="ManagePayments.aspx" class="nav-item nav-link">ניהול תשלומים</a>
                                 <a href="ManageBranches.aspx" class="nav-item nav-link">ניהול סניפים</a>
                                 <a href="ManageUsers.aspx" class="nav-item nav-link">ניהול משתמשים</a>
                             <% } %>
@@ -316,6 +318,8 @@
             <div class="col-md-6 col-lg-6">
                 <div class="footer-item d-flex flex-column">
                     <h4 class="mb-4">חשבון</h4>
+                    <a href="MyOrders.aspx"><i class="fas fa-angle-right me-2"></i> ההזמנות שלי</a>
+                    <a href="PaymentHistory.aspx"><i class="fas fa-angle-right me-2"></i> היסטוריית תשלומים</a>
                     <a href="SignInVisitor.aspx"><i class="fas fa-angle-right me-2"></i> התחברות</a>
                     <a href="RegisterVisitor.aspx"><i class="fas fa-angle-right me-2"></i> הרשמה</a>
                 </div>

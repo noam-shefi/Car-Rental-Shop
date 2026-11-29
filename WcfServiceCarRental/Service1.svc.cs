@@ -449,5 +449,23 @@ namespace WcfServiceCarRental
         public User GetCustomerProfile(string username) { return new UserDB().showUser(username); }
         public bool SetUserAdmin(string targetUsername, bool admin, string administratorUsername) { return new UserDB().SetUserAdmin(targetUsername, admin, administratorUsername); }
         public bool DeleteManagedUser(string targetUsername, string administratorUsername) { return new UserDB().DeleteManagedUser(targetUsername, administratorUsername); }
+
+        public CheckoutContext GetCheckoutContext(int orderID, string requestingUsername, bool allowAdmin) { return new PaymentDB().GetCheckoutContext(orderID, requestingUsername, allowAdmin); }
+        public PaymentResult ProcessPayment(PaymentRequest request) { return new PaymentDB().ProcessPayment(request); }
+        public List<Payment> GetPaymentsForUser(string username) { return new PaymentDB().GetPaymentsForUser(username); }
+        public List<Payment> GetPaymentsForOrder(int orderID, string requestingUsername) { return new PaymentDB().GetPaymentsForOrder(orderID, requestingUsername); }
+        public Payment GetPaymentByTransactionId(string transactionID, string requestingUsername) { return new PaymentDB().GetPaymentByTransactionId(transactionID, requestingUsername); }
+        public List<Payment> GetAllPayments(string searchTerm, string statusFilter, DateTime? fromDate, DateTime? toDate, string adminUsername)
+        {
+            try
+            {
+                return new PaymentDB().GetAllPayments(searchTerm, statusFilter, fromDate, toDate, adminUsername);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new FaultException(ex.Message);
+            }
+        }
+        public PaymentResult RefundPayment(string transactionID, string adminUsername, string reason) { return new PaymentDB().RefundPayment(transactionID, adminUsername, reason); }
     }
 }

@@ -138,6 +138,7 @@ namespace ViewModelCarRental
                 AddColumnIfMissing(connection, "Order", "RentalEndDate", "DATETIME");
                 AddColumnIfMissing(connection, "Order", "RentalStatus", "TEXT(40)");
                 AddColumnIfMissing(connection, "Order", "CancellationRequested", "YESNO");
+                AddColumnIfMissing(connection, "Order", "PaymentStatus", "TEXT(30)");
 
                 AddColumnIfMissing(connection, "User", "FirstName", "TEXT(100)");
                 AddColumnIfMissing(connection, "User", "LastName", "TEXT(100)");
@@ -159,8 +160,34 @@ namespace ViewModelCarRental
                     "[DateAdded] DATETIME, " +
                     "CONSTRAINT [PK_Favorite] PRIMARY KEY ([Username], [ProductID]))");
 
+                CreateTableIfMissing(connection, "Payments",
+                    "CREATE TABLE [Payments] (" +
+                    "[PaymentID] COUNTER CONSTRAINT [PK_Payments] PRIMARY KEY, " +
+                    "[TransactionID] TEXT(64) NOT NULL, " +
+                    "[OrderID] LONG NOT NULL, " +
+                    "[Username] TEXT(255) NOT NULL, " +
+                    "[Amount] CURRENCY NOT NULL, " +
+                    "[PaymentMethod] TEXT(60) NOT NULL, " +
+                    "[PaymentStatus] TEXT(30) NOT NULL, " +
+                    "[TransactionDate] DATETIME NOT NULL, " +
+                    "[TransactionReference] TEXT(120), " +
+                    "[StatusNote] TEXT(255), " +
+                    "[RefundedDate] DATETIME, " +
+                    "[RefundedBy] TEXT(255), " +
+                    "[CompletedOrderID] LONG, " +
+                    "CONSTRAINT [FK_Payments_Order] FOREIGN KEY ([OrderID]) REFERENCES [Order] ([OrderID]), " +
+                    "CONSTRAINT [FK_Payments_User] FOREIGN KEY ([Username]) REFERENCES [User] ([Username]))");
+
                 CreateIndexIfMissing(connection, "Review", "UX_Review_RentalOrder",
                     "CREATE UNIQUE INDEX [UX_Review_RentalOrder] ON [Review] ([RentalOrderID])");
+                CreateIndexIfMissing(connection, "Payments", "UX_Payments_TransactionID",
+                    "CREATE UNIQUE INDEX [UX_Payments_TransactionID] ON [Payments] ([TransactionID])");
+                CreateIndexIfMissing(connection, "Payments", "UX_Payments_CompletedOrderID",
+                    "CREATE UNIQUE INDEX [UX_Payments_CompletedOrderID] ON [Payments] ([CompletedOrderID])");
+                CreateIndexIfMissing(connection, "Payments", "IX_Payments_OrderID",
+                    "CREATE INDEX [IX_Payments_OrderID] ON [Payments] ([OrderID])");
+                CreateIndexIfMissing(connection, "Payments", "IX_Payments_Username",
+                    "CREATE INDEX [IX_Payments_Username] ON [Payments] ([Username])");
             }
         }
 

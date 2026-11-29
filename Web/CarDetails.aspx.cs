@@ -195,11 +195,13 @@ public partial class CarDetails : Page
 
         try
         {
+            int orderId;
             using (var service = new CarRentalServiceClient())
-                service.CreateRentalOrder(username, carID, startDate, endDate);
+                orderId = service.CreateRentalOrder(username, carID, startDate, endDate);
             pnlConfirmation.Visible = false;
             lblMessage.Text = string.Empty;
-            lblSuccess.Text = "בקשת ההשכרה נשלחה בהצלחה וממתינה לאישור. ניתן לעקוב אחריה בעמוד ההזמנות שלי.";
+            Response.Redirect("RentalCheckout.aspx?orderId=" + orderId + "&created=1", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
         catch (System.ServiceModel.CommunicationException ex)
         {

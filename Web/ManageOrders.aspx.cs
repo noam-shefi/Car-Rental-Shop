@@ -59,6 +59,13 @@ public partial class ManageOrders : Page
         e.Item.FindControl("btnCancel").Visible = pending || approved;
         e.Item.FindControl("btnApproveCancellation").Visible = cancellationRequested;
         e.Item.FindControl("btnRejectCancellation").Visible = cancellationRequested;
+
+        Literal paymentMeta = (Literal)e.Item.FindControl("litPaymentMeta");
+        if (paymentMeta != null && !string.IsNullOrWhiteSpace(order.MyLastTransactionID))
+        {
+            paymentMeta.Visible = true;
+            paymentMeta.Text = "<div class='small text-secondary'>עסקה אחרונה: <code>" + HttpUtility.HtmlEncode(order.MyLastTransactionID) + "</code></div>";
+        }
     }
 
     protected void rptOrders_ItemCommand(object source, RepeaterCommandEventArgs e)

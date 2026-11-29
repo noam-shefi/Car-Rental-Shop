@@ -1,4 +1,4 @@
-﻿<%@ page title="ByteForge - Checkout" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="CheckoutUser, App_Web_vkkzr0a4" %>
+﻿<%@ page title="ByteForge - Checkout" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="CheckoutUser, App_Web_pehja0lo" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
     <div class="container my-5">

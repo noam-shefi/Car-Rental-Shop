@@ -1,4 +1,4 @@
-﻿<%@ page title="ForgePC - Guided AI Assistant" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="ForgePCUser, App_Web_vkkzr0a4" %>
+﻿<%@ page title="ForgePC - Guided AI Assistant" language="C#" masterpagefile="~/MasterPageUser.master" autoeventwireup="true" inherits="ForgePCUser, App_Web_pehja0lo" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 <style>
